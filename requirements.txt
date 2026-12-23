@@ -1,0 +1,10 @@
+fastapi==0.168.4
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+python-multipart==0.0.37
+pyyaml==6.0.5
+uvicorn==0.58.0
+anthropic>=0.40
+pdfplumber>=0.11
+pytest>=8

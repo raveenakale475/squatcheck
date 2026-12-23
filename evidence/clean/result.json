@@ -1,0 +1,283 @@
+{
+  "reps": [
+    {
+      "start": 263,
+      "bottom": 315,
+      "end": 337,
+      "number": 1,
+      "bottom_time": 10.51,
+      "start_time": 8.78
+    },
+    {
+      "start": 460,
+      "bottom": 521,
+      "end": 541,
+      "number": 2,
+      "bottom_time": 17.38,
+      "start_time": 15.35
+    }
+  ],
+  "findings": [
+    {
+      "rep": 1,
+      "criterion": "depth",
+      "name": "Depth below parallel",
+      "result": "does_not_meet",
+      "value": -0.15,
+      "unit": "thigh lengths",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "The hip joint (apex of the shorts crease) must drop below the top of the patella.",
+      "source": "Figure 2-1; Squat Depth - Safety and Importance, reference p.2",
+      "cue": "Sit all the way down and keep the knees shoved out; do not accept a high rep.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Pose gives joint centres, not the hip crease or patella top."
+    },
+    {
+      "rep": 1,
+      "criterion": "back_angle",
+      "name": "Back angle at the bottom",
+      "result": "meets",
+      "value": 53.1,
+      "unit": "deg from floor",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "The back is inclined about 45 degrees to the floor at the bottom, not vertical, so the bar sits over mid-foot.",
+      "source": "Learning to Squat - Generating hip drive (Figure 2-13), reference p.22",
+      "cue": "Sit back, lean forward and shove the knees out; keep the chest up so you do not flop forward.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. The reference says 'about 45'; it gives no range. It describes an unloaded learning position and varies with bar placement and body shape."
+    },
+    {
+      "rep": 1,
+      "criterion": "bar_over_midfoot",
+      "name": "Bar over mid-foot",
+      "result": "cannot_assess",
+      "value": null,
+      "unit": "shank lengths",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "The bar stays vertically over the middle of the foot; the heavier the load, the more precisely.",
+      "source": "Loaded Human Movement (Figure 2-5), reference p.8",
+      "cue": "Keep your weight balanced over mid-foot and keep the bar above that point the whole way.",
+      "uncertainty": "barbell tracked in only 0% of this rep",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. The reference gives no tolerance and allows the bar slightly forward with light loads."
+    },
+    {
+      "rep": 1,
+      "criterion": "bar_path",
+      "name": "Vertical bar path",
+      "result": "cannot_assess",
+      "value": null,
+      "unit": "of vertical travel",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "A straight vertical line is the most efficient bar path.",
+      "source": "Loaded Human Movement (Figures 2-3, 2-7), reference p.6",
+      "cue": "Move the bar straight down and straight up.",
+      "uncertainty": "barbell tracked in only 0% of this rep",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. No numeric limit is given in the reference."
+    },
+    {
+      "rep": 1,
+      "criterion": "hip_drive",
+      "name": "Hips lead out of the bottom",
+      "result": "meets",
+      "value": -0.51,
+      "unit": "deg",
+      "frame": 322,
+      "time": 10.74,
+      "standard": "Drive the hips straight up out of the bottom; lifting the chest first makes the back too vertical.",
+      "source": "Generating hip drive; The Important Things You're Going to Do Wrong - Hip drive, reference p.35",
+      "cue": "Think of a chain pulling your hips straight up; let the hips lead.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Qualitative in the reference."
+    },
+    {
+      "rep": 1,
+      "criterion": "knee_forward",
+      "name": "Knees just in front of toes at the bottom",
+      "result": "meets",
+      "value": 0.11,
+      "unit": "shank lengths",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "At the bottom the knees are just a little forward of the toes.",
+      "source": "Learning to Squat (Figure 2-13), reference p.22",
+      "cue": "Let the knees travel only a little past the toes; push the hips back.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. 'A little' is not quantified. Knees behind the toes is reported as cannot assess."
+    },
+    {
+      "rep": 1,
+      "criterion": "gaze",
+      "name": "Eyes down",
+      "result": "meets",
+      "value": -19.09,
+      "unit": "deg (head pitch proxy)",
+      "frame": 315,
+      "time": 10.51,
+      "standard": "Look at the floor about 4-5 feet ahead; do not look up.",
+      "source": "Generating hip drive (eye gaze), reference p.24",
+      "cue": "Fix your eyes on a point on the floor a few feet ahead.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Eye direction is not observable; only clear head tilt is judged."
+    },
+    {
+      "rep": 2,
+      "criterion": "depth",
+      "name": "Depth below parallel",
+      "result": "does_not_meet",
+      "value": -0.12,
+      "unit": "thigh lengths",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "The hip joint (apex of the shorts crease) must drop below the top of the patella.",
+      "source": "Figure 2-1; Squat Depth - Safety and Importance, reference p.2",
+      "cue": "Sit all the way down and keep the knees shoved out; do not accept a high rep.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Pose gives joint centres, not the hip crease or patella top."
+    },
+    {
+      "rep": 2,
+      "criterion": "back_angle",
+      "name": "Back angle at the bottom",
+      "result": "meets",
+      "value": 50.97,
+      "unit": "deg from floor",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "The back is inclined about 45 degrees to the floor at the bottom, not vertical, so the bar sits over mid-foot.",
+      "source": "Learning to Squat - Generating hip drive (Figure 2-13), reference p.22",
+      "cue": "Sit back, lean forward and shove the knees out; keep the chest up so you do not flop forward.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. The reference says 'about 45'; it gives no range. It describes an unloaded learning position and varies with bar placement and body shape."
+    },
+    {
+      "rep": 2,
+      "criterion": "bar_over_midfoot",
+      "name": "Bar over mid-foot",
+      "result": "cannot_assess",
+      "value": null,
+      "unit": "shank lengths",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "The bar stays vertically over the middle of the foot; the heavier the load, the more precisely.",
+      "source": "Loaded Human Movement (Figure 2-5), reference p.8",
+      "cue": "Keep your weight balanced over mid-foot and keep the bar above that point the whole way.",
+      "uncertainty": "barbell tracked in only 0% of this rep",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. The reference gives no tolerance and allows the bar slightly forward with light loads."
+    },
+    {
+      "rep": 2,
+      "criterion": "bar_path",
+      "name": "Vertical bar path",
+      "result": "cannot_assess",
+      "value": null,
+      "unit": "of vertical travel",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "A straight vertical line is the most efficient bar path.",
+      "source": "Loaded Human Movement (Figures 2-3, 2-7), reference p.6",
+      "cue": "Move the bar straight down and straight up.",
+      "uncertainty": "barbell tracked in only 0% of this rep",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. No numeric limit is given in the reference."
+    },
+    {
+      "rep": 2,
+      "criterion": "hip_drive",
+      "name": "Hips lead out of the bottom",
+      "result": "meets",
+      "value": 0.42,
+      "unit": "deg",
+      "frame": 527,
+      "time": 17.58,
+      "standard": "Drive the hips straight up out of the bottom; lifting the chest first makes the back too vertical.",
+      "source": "Generating hip drive; The Important Things You're Going to Do Wrong - Hip drive, reference p.35",
+      "cue": "Think of a chain pulling your hips straight up; let the hips lead.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Qualitative in the reference."
+    },
+    {
+      "rep": 2,
+      "criterion": "knee_forward",
+      "name": "Knees just in front of toes at the bottom",
+      "result": "meets",
+      "value": 0.1,
+      "unit": "shank lengths",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "At the bottom the knees are just a little forward of the toes.",
+      "source": "Learning to Squat (Figure 2-13), reference p.22",
+      "cue": "Let the knees travel only a little past the toes; push the hips back.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. 'A little' is not quantified. Knees behind the toes is reported as cannot assess."
+    },
+    {
+      "rep": 2,
+      "criterion": "gaze",
+      "name": "Eyes down",
+      "result": "meets",
+      "value": -18.48,
+      "unit": "deg (head pitch proxy)",
+      "frame": 521,
+      "time": 17.38,
+      "standard": "Look at the floor about 4-5 feet ahead; do not look up.",
+      "source": "Generating hip drive (eye gaze), reference p.24",
+      "cue": "Fix your eyes on a point on the floor a few feet ahead.",
+      "uncertainty": "estimated from 2D pose landmarks",
+      "tolerance_note": "Threshold is an app engineering choice, not from the reference. Eye direction is not observable; only clear head tilt is judged."
+    }
+  ],
+  "report": {
+    "summary": "2 repetition(s) found. 8 checks met the standard, 2 did not, and 4 could not be assessed. Work on this first: Depth below parallel.",
+    "feedback": {
+      "1:depth": "Sit all the way down and keep the knees shoved out; do not accept a high rep.",
+      "2:depth": "Sit all the way down and keep the knees shoved out; do not accept a high rep."
+    },
+    "mode": "template (no API key; no language model used)"
+  },
+  "warnings": [
+    "The barbell was lost in part of the video. Bar checks may be unavailable."
+  ],
+  "not_assessable": [
+    {
+      "name": "Knees shoved out parallel to feet",
+      "why": "Sideways knee travel is along the camera axis. Needs a front view.",
+      "source": "Learning to Squat, reference p.22"
+    },
+    {
+      "name": "Heels shoulder width, toes about 30 degrees",
+      "why": "Needs a front or top view.",
+      "source": "Generating hip drive (Figure 2-12), reference p.19"
+    },
+    {
+      "name": "Bar just below the spine of the scapula",
+      "why": "The scapula is not a tracked landmark and is hidden by clothing and plates.",
+      "source": "Adding the bar (Figure 2-19), reference p.30"
+    },
+    {
+      "name": "Lumbar and thoracic extension",
+      "why": "No spine landmarks; shoulder-hip is a straight line.",
+      "source": "Figure 2-22, reference p.32"
+    },
+    {
+      "name": "Grip, thumbs on top, straight wrists",
+      "why": "Hands are too small and usually hidden by plates.",
+      "source": "Adding the bar (Figures 2-17, 2-18), reference p.28"
+    },
+    {
+      "name": "Big breath held",
+      "why": "Not visible.",
+      "source": "Adding the bar, reference p.32"
+    }
+  ],
+  "tracking": {
+    "body_side": "right",
+    "shoulder_width_ratio": 0.18,
+    "bar_seed": "rejected: no circle with a clear plate outline (bare bars are not tracked)",
+    "bar_tracked_fraction": 0.0,
+    "fps": 29.97002997002997,
+    "seconds_to_process": 46.3
+  }
+}

@@ -1,0 +1,96 @@
+# Document-derived rules. Edit this file to change the assessment; no code change needed.
+# "standard"  = paraphrase of what the reference says (section + anchor locate it).
+# "tolerance" = ENGINEERING CHOICE made for this app to turn a qualitative standard into a test.
+#               The reference gives no such numbers unless "number_from_document: true".
+# Bands: inside `meets` -> meets; inside `fails` -> does_not_meet; anything else -> cannot_assess.
+version: 1
+reference: "Supplied reference, 'The Squat' chapter (low-bar back squat), reference pages 1-35"
+
+criteria:
+  - id: depth
+    name: Depth below parallel
+    standard: The hip joint (apex of the shorts crease) must drop below the top of the patella.
+    section: "Figure 2-1; Squat Depth - Safety and Importance"
+    anchor: "must drop below parallel"
+    metric: depth_ratio        # (hip height below knee) / thigh length, at the bottom
+    unit: "thigh lengths"
+    tolerance: {meets: [0.02, 9], fails: [-9, -0.12], number_from_document: false,
+                why: "Pose gives joint centres, not the hip crease or patella top."}
+    cue: Sit all the way down and keep the knees shoved out; do not accept a high rep.
+
+  - id: back_angle
+    name: Back angle at the bottom
+    standard: The back is inclined about 45 degrees to the floor at the bottom, not vertical, so the bar sits over mid-foot.
+    section: "Learning to Squat - Generating hip drive (Figure 2-13)"
+    anchor: "about a 45-degree"
+    metric: back_angle
+    unit: "deg from floor"
+    tolerance: {meets: [35, 55], fails_outside: [27, 65], number_from_document: false,
+                why: "The reference says 'about 45'; it gives no range. It describes an unloaded learning position and varies with bar placement and body shape."}
+    cue: Sit back, lean forward and shove the knees out; keep the chest up so you do not flop forward.
+
+  - id: bar_over_midfoot
+    name: Bar over mid-foot
+    standard: The bar stays vertically over the middle of the foot; the heavier the load, the more precisely.
+    section: "Loaded Human Movement (Figure 2-5)"
+    anchor: "directly over the middle of the foot"
+    metric: bar_midfoot_offset   # worst horizontal offset during the rep / shank length
+    unit: "shank lengths"
+    needs: [bar, foot]
+    tolerance: {meets: [0, 0.15], fails: [0.35, 9], number_from_document: false,
+                why: "The reference gives no tolerance and allows the bar slightly forward with light loads."}
+    cue: Keep your weight balanced over mid-foot and keep the bar above that point the whole way.
+
+  - id: bar_path
+    name: Vertical bar path
+    standard: A straight vertical line is the most efficient bar path.
+    section: "Loaded Human Movement (Figures 2-3, 2-7)"
+    anchor: "most efficient bar path"
+    metric: bar_drift          # horizontal range of the bar / vertical travel
+    unit: "of vertical travel"
+    needs: [bar]
+    tolerance: {meets: [0, 0.10], fails: [0.22, 9], number_from_document: false,
+                why: "No numeric limit is given in the reference."}
+    cue: Move the bar straight down and straight up.
+
+  - id: hip_drive
+    name: Hips lead out of the bottom
+    standard: Drive the hips straight up out of the bottom; lifting the chest first makes the back too vertical.
+    section: "Generating hip drive; The Important Things You're Going to Do Wrong - Hip drive"
+    anchor: "lift your chest instead of driving your hips"
+    metric: chest_rise         # increase in back angle over the first third of the ascent
+    unit: "deg"
+    tolerance: {meets: [-90, 5], fails: [12, 90], number_from_document: false,
+                why: "Qualitative in the reference."}
+    cue: Think of a chain pulling your hips straight up; let the hips lead.
+
+  - id: knee_forward
+    name: Knees just in front of toes at the bottom
+    standard: At the bottom the knees are just a little forward of the toes.
+    section: "Learning to Squat (Figure 2-13)"
+    anchor: "just a little in front of"
+    metric: knee_past_toe      # horizontal knee minus toe, facing direction / shank length
+    unit: "shank lengths"
+    needs: [foot]
+    tolerance: {meets: [0.0, 0.25], fails: [0.45, 9], number_from_document: false,
+                why: "'A little' is not quantified. Knees behind the toes is reported as cannot assess."}
+    cue: Let the knees travel only a little past the toes; push the hips back.
+
+  - id: gaze
+    name: Eyes down
+    standard: Look at the floor about 4-5 feet ahead; do not look up.
+    section: "Generating hip drive (eye gaze)"
+    anchor: "4 or 5 feet in front"
+    metric: head_pitch         # ear-to-nose direction, positive = up. A PROXY, not eye gaze.
+    unit: "deg (head pitch proxy)"
+    tolerance: {meets: [-90, -10], fails: [15, 90], number_from_document: false,
+                why: "Eye direction is not observable; only clear head tilt is judged."}
+    cue: Fix your eyes on a point on the floor a few feet ahead.
+
+not_assessable:
+  - {id: knees_out, name: Knees shoved out parallel to feet, section: "Learning to Squat", anchor: "parallel line with your feet", why: "Sideways knee travel is along the camera axis. Needs a front view."}
+  - {id: stance, name: "Heels shoulder width, toes about 30 degrees", section: "Generating hip drive (Figure 2-12)", anchor: "pointed out at about 30", why: "Needs a front or top view."}
+  - {id: bar_position, name: Bar just below the spine of the scapula, section: "Adding the bar (Figure 2-19)", anchor: "just under the spine of the", why: "The scapula is not a tracked landmark and is hidden by clothing and plates."}
+  - {id: back_flat, name: Lumbar and thoracic extension, section: "Figure 2-22", anchor: "lumbar and thoracic extension", why: "No spine landmarks; shoulder-hip is a straight line."}
+  - {id: grip, name: "Grip, thumbs on top, straight wrists", section: "Adding the bar (Figures 2-17, 2-18)", anchor: "thumbs should be placed on top", why: "Hands are too small and usually hidden by plates."}
+  - {id: breath, name: Big breath held, section: "Adding the bar", anchor: "take a big breath", why: "Not visible."}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SquatCheck</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#17202a;background:#f4f5f7}body{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}video{width:100%;max-height:70vh;background:#000;border-radius:8px}
+button{background:#1f4fd1;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}button.link{background:none;color:#1f4fd1;padding:0;text-decoration:underline}
+progress{width:100%}.meets{border-left:5px solid #1a8f4c}.does_not_meet{border-left:5px solid #c0392b}.cannot_assess{border-left:5px solid #999}
+.f{padding:8px 12px;margin:8px 0;background:#fafafa}.small{font-size:.85em;color:#555}.warn{background:#fff4d6}.err{background:#fde2e0}[hidden]{display:none}
+#pick{position:relative}#dot{position:absolute;width:16px;height:16px;border:3px solid #f0f;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+</style></head><body>
+<h1>SquatCheck</h1><p>Upload a side-view barbell back squat. See where each rep meets the reference standard, and what to work on.</p>
+<div class="card"><b>Recording requirements</b><ul class="small">
+<li>MP4, MOV or WebM, up to 90 seconds and 200 MB, at least 360 px on the short side and 15 fps</li>
+<li>Camera fixed, directly side-on (90°), about hip height; one lifter, head to feet in frame</li>
+<li>A round weight plate on the near end, fully visible (a bare bar is not tracked); avoid racks in front of your hips, knees or feet</li>
+<li>Stand still before and after each rep. The reference standard is for the low-bar back squat.</li></ul>
+<input type="file" id="file" accept="video/mp4,video/quicktime,video/webm">
+<div id="pick" hidden><p class="small">Optional but recommended: pause on a standing frame, then click the centre of the near plate. (This is a manual step.)</p>
+<video id="preview" muted playsinline></video><input type="range" id="scrub" min="0" max="1" step="0.001" value="0" style="width:100%"><span id="dot" hidden></span></div>
+<p><button id="go">Analyse</button></p><div id="status" hidden><span id="stage"></span><progress id="bar" max="100"></progress></div></div>
+<div id="error" class="card err" hidden></div><div id="out" hidden>
+<div id="warnings"></div><div class="card"><h2>Summary</h2><p id="summary"></p><p class="small" id="mode"></p></div>
+<div class="card"><video id="result" controls playsinline></video><p class="small">Green lines and yellow dots are estimated pose landmarks (hollow = low confidence). Magenta is the tracked bar. The dashed line is estimated mid-foot.</p></div>
+<div id="reps"></div><div class="card"><h3>What a side view cannot check</h3><ul id="na" class="small"></ul></div>
+<div class="card small" id="tracking"></div></div>
+<script>
+const $=id=>document.getElementById(id), el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+let click=null;
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;click=null;$('dot').hidden=true;$('preview').src=URL.createObjectURL(f);$('pick').hidden=false};
+$('preview').onloadeddata=()=>$('preview').currentTime=.01;
+$('scrub').oninput=e=>(click=null,$('dot').hidden=true,$('preview').currentTime=e.target.value*$('preview').duration);
+$('preview').onclick=e=>{const v=$('preview'),r=v.getBoundingClientRect(),s=Math.min(r.width/v.videoWidth,r.height/v.videoHeight);
+ const x=(e.clientX-r.left-(r.width-v.videoWidth*s)/2)/(v.videoWidth*s),y=(e.clientY-r.top-(r.height-v.videoHeight*s)/2)/(v.videoHeight*s);
+ if(x<0||x>1||y<0||y>1)return;click=[x,y,v.currentTime];const p=$('pick').getBoundingClientRect();Object.assign($('dot').style,{left:e.clientX-p.left+'px',top:e.clientY-p.top+'px'});$('dot').hidden=false};
+function fail(m){$('error').textContent=m;$('error').hidden=false;$('status').hidden=true;$('go').disabled=false}
+$('go').onclick=()=>{const f=$('file').files[0];if(!f)return fail('Choose a video first.');
+ $('error').hidden=$('out').hidden=true;$('go').disabled=true;$('status').hidden=false;
+ const d=new FormData();d.append('file',f);if(click){d.append('bar_x',click[0]);d.append('bar_y',click[1]);d.append('bar_t',click[2])}
+ const x=new XMLHttpRequest();x.open('POST','/api/jobs');
+ x.upload.onprogress=e=>{$('stage').textContent='Uploading';$('bar').value=100*e.loaded/e.total};
+ x.onerror=()=>fail('Upload failed. Check your connection.');
+ x.onload=()=>{let j;try{j=JSON.parse(x.responseText)}catch{return fail('Server error')}if(x.status!==200)return fail(j.detail||'Upload failed');poll(j.id)};x.send(d)};
+async function poll(id){try{const r=await fetch('/api/jobs/'+id),j=await r.json();if(!r.ok)return fail(j.detail);
+ if(j.status==='failed')return fail(j.error);if(j.status==='done')return show(id,j.result);
+ $('stage').textContent=j.stage;$('bar').value=j.percent;setTimeout(()=>poll(id),1000)}catch{fail('Lost connection to the server.')}}
+const LABEL={meets:'✅ Meets standard',does_not_meet:'❌ Does not meet standard',cannot_assess:'❔ Cannot assess'};
+function seek(t){const v=$('result');v.pause();v.currentTime=t;v.scrollIntoView({behavior:'smooth'})}
+function show(id,d){$('status').hidden=true;$('go').disabled=false;$('out').hidden=false;
+ $('result').src=`/api/jobs/${id}/video`;$('summary').textContent=d.report.summary;$('mode').textContent='Written by: '+d.report.mode;
+ $('warnings').replaceChildren(...d.warnings.map(w=>el('div',w,'card warn')));
+ $('reps').replaceChildren(...d.reps.map(r=>{const c=el('div','','card'),h=el('h3',`Rep ${r.number} `),b=el('button','bottom at '+r.bottom_time+'s','link');b.onclick=()=>seek(r.bottom_time);h.append(b);c.append(h);
+  for(const f of d.findings.filter(f=>f.rep===r.number)){const x=el('div','','f '+f.result);x.append(el('b',`${f.name}: ${LABEL[f.result]}`),el('div',f.value===null?'No measurement':`Measured ${f.value} ${f.unit}`));
+   const fb=d.report.feedback[`${f.rep}:${f.criterion}`];if(fb)x.append(el('div','Next step: '+fb));
+   const t=el('button','show frame at '+f.time+'s','link');t.onclick=()=>seek(f.time);x.append(t);
+   const more=el('details','','small');more.append(el('summary','Why, source and uncertainty'),el('div','Standard: '+f.standard),el('div','Source: '+f.source),el('div','Uncertainty: '+f.uncertainty),el('div',f.tolerance_note));x.append(more);c.append(x)}return c}));
+ $('na').replaceChildren(...d.not_assessable.map(n=>el('li',`${n.name}: cannot assess. ${n.why} (${n.source})`)));
+ $('tracking').textContent='Tracking details: '+JSON.stringify(d.tracking)}
+</script></body></html>
